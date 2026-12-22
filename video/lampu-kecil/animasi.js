@@ -52,8 +52,8 @@ function motes(t,a,c,n=34){for(let i=0;i<n;i++){const x=(R(i+300)*W+Math.sin(t*.
 function limb(x1,y1,x2,y2,l,bend,w,c){let d=Math.hypot(x2-x1,y2-y1),m=l*2-.5;if(d>m){x2=x1+(x2-x1)*m/d;y2=y1+(y2-y1)*m/d;d=m}
  const h=Math.sqrt(Math.max(0,l*l-d*d/4)),ex=(x1+x2)/2-(y2-y1)/d*h*bend,ey=(y1+y2)/2+(x2-x1)/d*h*bend;g.strokeStyle=c;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(x1,y1);g.quadraticCurveTo(ex,ey,x2,y2);g.stroke();return[x2,y2]}
 // Cermin mata identiti Yanaqila. 'A' = disangkut atas kepala, 'B' = dipakai, tangkai di luar tudung
-let SPEC='A';
-function specs(x,y){g.lineCap=g.lineJoin='round';const A=SPEC=='A',Y=A?-459:y,rx=A?30:25,ry=A?21:25,d=A?35:29,X=A?x-7:x;
+const SPEC='A';
+function specs(x,y,mode){g.lineCap=g.lineJoin='round';const A=mode=='A',Y=A?-459:y,rx=A?30:25,ry=A?21:25,d=A?35:29,X=A?x-7:x;
  g.strokeStyle=INK;g.lineWidth=6;for(const q of[-1,1]){g.beginPath();g.moveTo(X+q*(d+rx-1),Y-3);A?g.quadraticCurveTo(X+q*88,Y+18,X+q*93,Y+62):g.quadraticCurveTo(X+q*76,Y-9,X+q*(q<0?107:82),Y+4);g.stroke()}
  for(const q of[-1,1]){g.beginPath();g.ellipse(X+q*d,Y,rx,ry,A?q*.12:0,0,TAU);g.fillStyle=A?lin(0,Y-ry,0,Y+ry,'rgba(225,242,255,.92)','rgba(160,208,243,.85)'):'rgba(225,242,255,.22)';g.fill();g.lineWidth=5.5;g.stroke();
   g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=4;g.beginPath();g.moveTo(X+q*d-rx*.5,Y-ry*.1);g.lineTo(X+q*d-rx*.15,Y-ry*.55);g.stroke();g.strokeStyle=INK}
@@ -97,7 +97,7 @@ function girl(o){const t=o.t,w=o.walk,ph=w??0,mv=w!=null,bob=mv?Math.abs(Math.si
    if(mo=='smile'){g.arc(X,Y-7,13,.2*Math.PI,.8*Math.PI);g.stroke()}else if(mo=='sad'){g.arc(X,Y+13,12,1.2*Math.PI,1.8*Math.PI);g.stroke()}
    else if(mo=='open'){g.fillStyle='#B8365F';g.moveTo(X-16,Y-6);g.quadraticCurveTo(X,Y-10,X+16,Y-6);g.quadraticCurveTo(X+12,Y+15,X,Y+15);g.quadraticCurveTo(X-12,Y+15,X-16,Y-6);g.fill();g.fillStyle='#fff';g.fillRect(X-10,Y-6,20,5)}
    else{g.ellipse(X,Y+1,6,8,0,0,TAU);g.fillStyle='#B8365F';g.fill()}
-   if(!o.c)specs(fx+5,-382);
+   const sp=o.spec||(o.c?null:SPEC);if(sp)specs(fx+5,-382,sp);
   });
  });return hand}
 function flame(x,y,s,t,a=1,gl=1){if(s<=0)return;S(()=>{g.translate(x,y);g.globalAlpha=a;glow(0,-40*s,230*s,'#FFB48F',.75*gl);g.scale(s,s);const f=Math.sin(t*17)*4+Math.sin(t*29)*3;
@@ -178,12 +178,12 @@ function s5(t){dawnWorld(t);const cam=walkCam(t);
  const j=sg(t,29.9,31.6),fx=out(j);const gy=x=>groundY(x+cam)+64;
  if(j>0){title(['Bila ada','*yang teman.'],400,122,t,30.0,INK,PINK,{sh:'rgba(255,255,255,.9)'});
   const x1=L(-150,262,fx),x2=L(1230,818,fx);
-  girl({x:x1,y:gy(x1),s:.88,t:t+.7,walk:mv?ph+1:null,eye:'happy',mouth:'open',c:{hij:'#5FA5DB',hij2:'#A9D3F5',skirt:'#F9B4CB',skirt2:'#E98BAA',skin:'#EFC0A2'},back:[-50,-190],front:[92,-225],hold:()=>lamp(0,6,.8,1,t)});
+  girl({x:x1,y:gy(x1),s:.88,t:t+.7,walk:mv?ph+1:null,eye:'happy',mouth:'open',spec:'B',c:{hij:'#5FA5DB',hij2:'#A9D3F5',skirt:'#F9B4CB',skirt2:'#E98BAA',skin:'#EFC0A2'},back:[-50,-190],front:[92,-225],hold:()=>lamp(0,6,.8,1,t)});
   girl({x:x2,y:gy(x2),s:.88,t:t+1.9,walk:mv?ph+2.2:null,eye:'happy',mouth:'smile',c:{hij:'#B79AE0',hij2:'#DCCBF5',top:'#FFF7FA',skirt:'#FBD3E0',skirt2:'#F3A7C2',skin:'#E2AC8C'},back:[-50,-190],front:[92,-225],hold:()=>lamp(0,6,.8,1,t+1)});
   for(let i=0;i<9;i++){const q=((t-30.5)*.4+R(i+20))%1;if(t>30.8)heart(200+R(i+60)*680+Math.sin(q*6+i)*30,1010-q*460,.5+R(i)*.5,i%2?PINK:'#6FB4E6',Math.sin(q*Math.PI)*.9)}}
  const x=L(400,540,fx);girl({x,y:gy(x),s:.98,t,walk:mv?ph:null,eye:j>.4?'happy':'open',look:1,mouth:'smile',back:[-60+Math.sin(ph)*28,-200],front:[104,-235],hold:()=>lamp(0,6,.95,1,t)});}
 function s6(t){const T=35.1;S(()=>{g.translate(0,0);world(MOOD.dawn,walkCam(35.1),t,{sun:1,mx:680,my:800,mr:190});motes(t,.55,'#FFFFFF')});const cam=walkCam(35.1),gy=x=>groundY(x+cam)+64,wv=Math.sin(t*7)*16;
- girl({x:262,y:gy(262),s:.88,t:t+.7,eye:'happy',mouth:'open',c:{hij:'#5FA5DB',hij2:'#A9D3F5',skirt:'#F9B4CB',skirt2:'#E98BAA',skin:'#EFC0A2'},back:[-50,-190],front:[92,-225],hold:()=>lamp(0,6,.8,1,t)});
+ girl({x:262,y:gy(262),s:.88,t:t+.7,eye:'happy',mouth:'open',spec:'B',c:{hij:'#5FA5DB',hij2:'#A9D3F5',skirt:'#F9B4CB',skirt2:'#E98BAA',skin:'#EFC0A2'},back:[-50,-190],front:[92,-225],hold:()=>lamp(0,6,.8,1,t)});
  girl({x:818,y:gy(818),s:.88,t:t+1.9,eye:'happy',mouth:'smile',flip:1,c:{hij:'#B79AE0',hij2:'#DCCBF5',skirt:'#FBD3E0',skirt2:'#F3A7C2',skin:'#E2AC8C'},back:[-50,-190],front:[92,-225],hold:()=>lamp(0,6,.8,1,t+1)});
  girl({x:540,y:gy(540),s:.98,t,eye:t>39.7?'happy':'open',mouth:'open',back:[-132+wv,-345],bbend:1,front:[92,-205],hold:()=>lamp(0,6,.85,1,t)});
  const end=t>39.75;title(['Nak saya','*teman awak?'],365,122,t,35.3,INK,PINK,{sh:'rgba(255,255,255,.9)',a:1-sg(t,39.5,39.75)});

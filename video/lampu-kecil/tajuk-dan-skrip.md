@@ -35,6 +35,6 @@
 
 ## Bina semula
 
-    python3 audio.py a.wav && node render.js video lampu-kecil-v1.mp4 a.wav
+    python3 audio.py a.wav && node render.js video lampu-kecil-v2.mp4 a.wav
 
 Ayat dan masa ada dalam `skrip.js`.
