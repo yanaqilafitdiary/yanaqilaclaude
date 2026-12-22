@@ -44,13 +44,13 @@ for x,a in((4.55,520),(6.05,440),(7.45,340)):add(fx,pop(a,a*1.7),x,.28)
 q=T(.55);add(fx,noise(.55,1800,9000)*np.minimum(1,q/.03)*np.exp(-6*q),9.3,.32)
 q=T(3.7);add(fx,noise(3.7,150,700)*(.6+.4*np.sin(q*21))*np.minimum(1,(3.7-q)/.5),9.7,.05)
 q=T(.5);add(fx,noise(.5,200,1500)*np.exp(-9*q),13.3,.35)
-add(fx,bell(76),15.5,.11);add(fx,whoosh(1.7),17.6,.2)
-for k,m in enumerate((72,76,79,84,88)):add(fx,bell(m),17.9+k*.09,.075,(-.5+k*.25))
+add(fx,bell(79),15.5,.11);add(fx,whoosh(1.7),17.6,.2)
+for k,m in enumerate((74,79,83,86,91)):add(fx,bell(m),17.9+k*.09,.075,(-.5+k*.25))
 for k,x in enumerate((21,23.9,26.8)):
-    add(fx,pop(),x,.26);add(fx,bell((79,81,84)[k]),x+.2,.08);add(fx,pop(700,1300),x+1.4,.2)
+    add(fx,pop(),x,.26);add(fx,bell((79,83,86)[k]),x+.2,.08);add(fx,pop(700,1300),x+1.4,.2)
 for x in(38.0,38.13,38.26):add(fx,noise(.03,1500,5000)*np.exp(-90*T(.03)),x,.25)
 add(fx,pop(500,1200),38.85,.3);add(fx,whoosh(.35),39.7,.12)
-for k,m in enumerate((79,84,88)):add(fx,bell(m),39.95+k*.1,.07)
+for k,m in enumerate((81,86,90)):add(fx,bell(m),39.95+k*.1,.07)
 def rev(x):
     o=x.copy()
     for d,g in((.031,.28),(.067,.2),(.113,.15),(.181,.1),(.29,.06)):
