@@ -6,8 +6,10 @@ from pymatting import estimate_foreground_ml
 from concurrent.futures import ThreadPoolExecutor
 # atas, dagu, kiri, kanan (koordinat 1500x2000), poligon tangan
 G={1:(130,1490,290,1240,None),2:(80,1350,200,1200,[(470,1360),(620,1300),(745,1350),(812,1430),(808,1560),(822,1690),(745,1705),(742,1800),(360,1800),(330,1560),(400,1440)]),
-3:(90,1580,215,1320,None),4:(210,1560,150,1170,None),5:(155,1340,265,1195,[(560,1240),(740,1040),(905,1160),(905,1250),(945,1315),(1015,1330),(1015,1410),(945,1490),(925,1700),(800,1735),(690,1850),(320,1850),(340,1750),(430,1500),(470,1320)]),
+3:(90,1580,215,1320,None),4:(210,1560,150,1170,None),5:(335,1565,160,1085,None),
 6:(140,1415,245,1170,None),7:(75,1350,315,1260,None)}
+ALL=list(G)
+if len(sys.argv)>2:G={int(k):G[int(k)] for k in sys.argv[2:]}
 so=ort.SessionOptions();so.enable_cpu_mem_arena=False;so.enable_mem_pattern=False
 need=any(not os.path.exists(f'gambar/m{k}.png') for k in G)
 s=ort.InferenceSession(sys.argv[1],so) if need else None;nm=s.get_inputs()[0].name if s else 0;ims={};al={}
@@ -34,6 +36,6 @@ def go(k):
     # titik asal = bawah dagu; unit: atas kepala ke dagu = 400
     u=.4*z;return k,dict(x=(bb[0]-p-cx)*u,y=(bb[1]-p-ch)*u,w=(bb[2]-bb[0])*u,h=(bb[3]-bb[1])*u)
 with ThreadPoolExecutor(2) as e:J=dict(e.map(go,G))
-json.dump(J,open('gambar/k.json','w'));sh=Image.new('RGB',(1960,520),(150,205,235));
-for i,k in enumerate(G):q=Image.open(f'gambar/k{k}.png');q.thumbnail((275,510));sh.paste(q,(i*280,5),q)
+J={str(k):v for k,v in J.items()};J={**(json.load(open('gambar/k.json')) if len(sys.argv)>2 else {}),**J};json.dump(J,open('gambar/k.json','w'));sh=Image.new('RGB',(1960,520),(150,205,235));
+for i,k in enumerate(ALL):q=Image.open(f'gambar/k{k}.png');q.thumbnail((275,510));sh.paste(q,(i*280,5),q)
 sh.save('gambar/sheet.jpg')
