@@ -63,7 +63,7 @@ v,_=sf.read(sys.argv[1]);v=v if v.ndim==1 else v[:,0];v=np.pad(v,(0,max(0,N-len(
 # muzik turun bila bercakap
 e=np.sqrt(np.convolve(v**2,np.ones(4800)/4800,'same'));n=int(.18*SR);g=np.convolve((e>.02).astype(float),np.ones(n)/n,'same')
 rms=lambda x:np.sqrt((x**2).mean());vr=rms(v[np.abs(e)>.02])
-mus*=vr*10**(-10.5/20)/rms(mus);mus*=(1-.52*g)[:,None];fx*=vr*1.35/np.abs(fx).max()
+mus*=vr*10**(-14/20)/rms(mus);mus*=(1-.52*g)[:,None];fx*=vr*0.95/np.abs(fx).max()
 s=e>.02;db=lambda x:round(20*np.log10(rms(x)),1);print('masa bercakap: suara',db(v[s]),'muzik',db(mus[s]),'kesan',db(fx[s]),'| masa senyap: muzik',db(mus[~s]),'kesan',db(fx[~s]))
 m=mus+fx+v[:,None];k=np.abs(m).max();print('puncak',k);m=np.tanh(m*1.02)/np.tanh(1.02) if k>1 else m
 sf.write(sys.argv[2],m*.95/max(np.abs(m).max(),.95),SR)
