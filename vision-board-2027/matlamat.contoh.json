@@ -1,0 +1,30 @@
+{
+ "tempat1": "TEMPAT 1",
+ "tempat2": "Tempat 2",
+ "pola1": "kapsyen 1",
+ "pola2": "kapsyen 2",
+ "pola3": "kapsyen 3",
+ "badan": "Matlamat 1",
+ "jumlah": "RM ____",
+ "jumlahKad": "RM ____",
+ "kewangan": "MATLAMAT 2",
+ "barang": "barang idaman",
+ "resit": [
+  [
+   "Item 1",
+   "___"
+  ],
+  [
+   "Item 2",
+   "___"
+  ],
+  [
+   "Item 3",
+   "___"
+  ]
+ ],
+ "status": [
+  "STATUS",
+  "___"
+ ]
+}
