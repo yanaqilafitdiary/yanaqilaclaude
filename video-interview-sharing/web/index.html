@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:P;src:url(a/pxb.ttf);font-weight:800}@font-face{font-family:P;src:url(a/pb.ttf);font-weight:700}@font-face{font-family:P;src:url(a/psb.ttf);font-weight:600}
+@font-face{font-family:C;src:url(a/cav.ttf);font-weight:400 700}@font-face{font-family:S;src:url(a/pac.ttf)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#ffd9ea;font-family:P,'Noto Color Emoji';font-weight:700;color:#4a2740}
+#all,#bg,#stage,.lay,.w{position:absolute;inset:0}#all{transform-origin:50% 42%}#stage{transform-origin:50% 50%}
+.w{overflow:hidden}.w img{position:absolute;width:1080px;height:1920px;transform-origin:54% 42%}
+#bg{background:linear-gradient(160deg,#ffd3e8,#fbe9f4 45%,#c6e8ff)}#bgrid{position:absolute;inset:-200px;background-image:linear-gradient(#ffffff90 3px,transparent 3px),linear-gradient(90deg,#ffffff90 3px,transparent 3px);background-size:90px 90px}
+.blob{position:absolute;border-radius:50%;filter:blur(50px)}
+.e{position:absolute}.gi{left:0;width:1080px;text-align:center;font-weight:800;line-height:.9;letter-spacing:-.04em;color:#fff}
+.pk{color:#ff7eb6}.bl{color:#8fd3ff}
+.card{background:#fffffff0;border-radius:40px;box-shadow:0 24px 60px #4a274040,inset 0 0 0 3px #fff}
+.glass{background:linear-gradient(135deg,#ffffffd9,#ffe3f1c9);border:3px solid #fff;border-radius:44px;box-shadow:0 24px 60px #2a102455}
+.hand{font-family:C,'Noto Color Emoji';font-weight:700}
+svg{overflow:visible}svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#scrim{position:absolute;left:0;right:0;bottom:0;height:700px;background:linear-gradient(transparent,#1d0b17a8 45%,#1d0b17c8)}
+#cap{position:absolute;left:60px;right:60px;top:1510px;height:170px;display:flex;justify-content:center;align-items:center;gap:0 20px;white-space:nowrap}
+#cap span{font-weight:800;font-size:62px;color:#fff;-webkit-text-stroke:12px #34132b;paint-order:stroke fill;display:inline-block}
+#wm{position:absolute;right:44px;top:44px;font-size:25px;font-weight:600;color:#fff;background:#34132b66;padding:8px 20px;border-radius:30px}
+.slat{position:absolute;top:-10%;height:120%;width:330px;background:linear-gradient(100deg,#ffffff30,#ffffffb0 12%,#ffd0e670 40%,#bfe6ff80 75%,#ffffffd0 96%);backdrop-filter:blur(18px) saturate(1.3);border-left:4px solid #fff;border-right:2px solid #ffffffc0;transform:skewX(-9deg)}
+.orb{width:210px;height:262px;border-radius:30px;border:9px solid #fff;background:#fff center/cover;box-shadow:0 16px 40px #2a102470;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:120px}
+.orb b{position:absolute;left:0;right:0;bottom:0;background:#fffffff2;text-align:center;font-size:27px;padding:5px 0}
+</style><body><div id=all><div id=bg><div id=bgrid></div><div class=blob style="width:600px;height:600px;left:-200px;top:200px;background:#ff9fcb"></div><div class=blob style="width:700px;height:700px;right:-260px;top:1000px;background:#8fd3ff"></div><div class=lay id=bgl></div></div>
+<div id=stage><div class=w id=vw><img id=v></div><div class=lay id=frm></div><div class=lay id=beh></div><div class=w id=mw><img id=m></div><div id=scrim></div></div><div class=lay id=fr></div></div>
+<div class=lay id=tr></div><div id=cap></div><div id=wm>@yanaqila.fitdiary</div>
+<script src=node_modules/gsap/dist/gsap.min.js></script><script src=app.js></script>
