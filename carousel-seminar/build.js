@@ -65,6 +65,12 @@ const S=[
  +pic('slaid',200,360,660,-2)+tape(430,338,-4,P.blue)
  +[['Banyak ilmu nutrition',P.pink],['Circle yang hebat',P.blue],['Inspirasi dari kawan-kawan yang<br>dah lose weight dari 1kg sampai<br>lebih 40kg*',P.butter]].map(([t,c],i)=>heart(125,920+i*76,66,-8,[P.hot,P.deep,'#f2b84b'][i])+box(215,920+i*76,780,0,0,`<span style="font:700 49px/1.2 Gaegu;color:${P.ink};background:linear-gradient(transparent 62%,${c} 62% 94%,transparent 94%);-webkit-box-decoration-break:clone">${t}</span>`,6)).join('')
  +hand(215,1262,560,0,'*Hasil setiap individu berbeza.',34,'left')+flower(865,800,130,10)+star(95,700,110,-12)+box(830,1256,190,0,-3,`<div style="font:700 42px Gaegu;color:${P.ink};text-align:right">swipe &rarr;</div>`,12)},
+{n:'Lost 8kg',bg:(globalThis.sd=seed,dots('#ffffff',P.blue)),h:album('none',P.cream)
+ +title(110,76,880,[[108,['alhamdulillah',2]],[132,['i',0],['lost',4],['8KG!',1]]],'center')
+ +pic('stage',105,420,890,-2,'declare atas stage tadi!',4,P.pink)+tape(450,392,-4,P.butter,220)
+ +paper(190,1095,700,135,-1.5,P.blush,`<div style="font:700 52px Gaegu;color:${P.ink};text-align:center;padding-top:30px">masyaaAllah tabarakallah &hearts;</div>`,8)
+ +hand(115,1256,560,0,'*Hasil setiap individu berbeza.',34,'left')
+ +star(85,310,120,-12)+flower(895,1010,120,10,P.pink)+bow(890,325,120,12)+swipe+(seed=globalThis.sd,'')},
 {n:'Hadiah',bg:ging(P.pink),h:album('none',P.cream)
  +title(110,76,880,[[100,['thank',2],['you',1]],[62,['for',3],['the',0],['precious',4],['&amp;',6],['valuable',2]],[92,...ransom('GIFT',1)]],'center')
  +pic('beg',105,475,460,-4,'cute kan?')+pic('botol',575,515,420,4,'my new bottle!',5,P.blue)

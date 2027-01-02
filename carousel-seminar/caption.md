@@ -9,6 +9,8 @@ Apa i bawa balik harini:
 🎀 Circle yang hebat
 🎀 Inspirasi dari kawan-kawan yang dah lose weight dari 1kg sampai lebih 40kg*
 
+Dan harini i declare atas stage, i lost 8kg*! Alhamdulillah, masyaaAllah tabarakallah 🥹
+
 Thank you coach for the precious & valuable gift! Botol tu sis dah guna utk topup water intake, tau2 dah 3.5L settle utk harini 💧
 
 Semoga Allah kekalkan ukhuwah ni dan kelilingi kita dengan orang yang baik-baik. Aamiin 🤲
