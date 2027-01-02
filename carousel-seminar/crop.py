@@ -7,6 +7,7 @@ J={ # nama: (awalan fail, crop pecahan, kecerahan, flip)
 'slaid':('46a18ca1',(.07,.25,1,.66),1.25,0),'beg':('c7edcca8',(.1,.27,1,.8),1.05,0),
 'botol':('28e3d219',(0,.17,1,.86),1.05,1),'air':('20fa35c6',(.05,.04,.95,.97),1.45,0),
 'stage':('3437ecde',(.03,.3,.93,.645),1.08,0),
+'ramai':('8f53f08a',(0,0,1,1),1.0,0),
 'duo1':('7a007309',(.1,.3,1,.86),1.05,0),'duo2':('c2569613',(.1,.25,1,.83),1.05,0)}
 for n,(f,c,b,fl) in J.items():
     i=ImageOps.exif_transpose(Image.open(glob.glob(f'{sys.argv[1]}/{f}*')[0])).convert('RGB');w,h=i.size

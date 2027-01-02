@@ -55,11 +55,12 @@ const S=[
  +paper(105,1040,720,225,-2,P.blush,note('Datang seminar nak cari ilmu,<br>balik dapat ilmu + keluarga baru.<br>Alhamdulillah &hearts;',42).replace('padding:44px 46px','padding:28px 40px'),8)
  +star(870,930,130,12)+flower(845,1090,120,8,P.pink)+heart(90,800,100,-14)+swipe},
 {n:'Positive circle',bg:ging(P.blue),h:album('none',P.cream)
- +title(110,76,880,[[104,['positive',2]],[112,...ransom('CIRCLE',1)]],'center')
- +pic('cermin',105,420,480,-4,'mirror pic wajib!')+pic('dekat',550,545,450,4,'happy faces',5,P.butter)
- +tape(240,398,-8,P.blue)+tape(690,522,7,P.pink)
- +paper(105,1000,450,245,-2,P.sky,note('Saling support.<br>Saling ingatkan.<br>Saling doakan.',48).replace('padding:44px 46px','padding:30px 30px'),8)
- +bow(855,385,130,12)+star(580,1130,110,-10)+swipe},
+ +title(110,70,880,[[84,['positive',2]],[96,...ransom('CIRCLE',1)]],'center')
+ +pic('ramai',105,365,590,-2,'',5)+tape(300,340,-5,P.blue)
+ +pic('cermin',690,385,320,4,'',4,P.blue)+pic('dekat',685,735,325,-3,'',6,P.butter)
+ +tape(790,362,6,P.pink,140)+tape(780,712,-5,P.butter,140)
+ +paper(105,1135,640,150,-1.5,P.sky,`<div style="font:700 44px/1.2 Gaegu;color:${P.ink};text-align:center;padding-top:18px">Saling support, saling ingatkan,<br>saling doakan &hearts;</div>`,8)
+ +bow(905,215,115,12)+star(815,1115,100,-10)+swipe+(seed=1451179404,'')},
 {n:'Ilmu hari ini',bg:dots('#ffffff',P.pink),h:album(lines,'#fff')
  +title(110,76,880,[[84,['apa',3],['i',1],['belajar',2]],[92,...ransom('HARINI')]],'center')
  +pic('slaid',200,360,660,-2)+tape(430,338,-4,P.blue)
