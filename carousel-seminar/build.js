@@ -45,10 +45,10 @@ const swipe=box(770,1246,240,0,-3,`<div style="font:700 44px Gaegu;color:${P.ink
 const hand=(x,y,w,r,t,sz=48,al='center',z=9)=>box(x,y,w,0,r,`<div style="font:700 ${sz}px/1.2 Gaegu;color:${P.ink};text-align:${al}">${t}</div>`,z);
 const S=[
 {n:'Cover',bg:ging(P.pink),h:album('none',P.cream)
- +title(110,76,880,[[112,['my',0],['seminar',2]],[124,...ransom('ALBUM')]],'center')
+ +title(110,76,880,[[92,['my',0],['STS',1],['Jan',2],['2027',3]],[128,...ransom('ALBUM')]],'center')
  +pic('geng',120,425,860,-2)+hand(665,1135,330,-3,'the best kind<br>of circle &hearts;',42)+tape(450,402,-4,P.blue,220)
- +paper(110,1120,520,150,-3,P.butter,`<div style="font:700 46px/1.15 Gaegu;color:${P.ink};text-align:center;padding-top:16px">STS Bahasa Central<br>Januari 2027</div>`,8)
- +bow(855,1010,150,10)+flower(85,380,120,-10)+swipe},
+ +paper(110,1120,520,150,-3,P.butter,`<div style="font:700 46px/1.15 Gaegu;color:${P.ink};text-align:center;padding-top:16px">STS Bahasa Central<br><span style="font-size:39px">Success Training Seminar</span></div>`,8)
+ +bow(860,975,150,10)+flower(85,380,120,-10)+swipe+(seed=1299318421,'')},
 {n:'Ukhuwah',bg:dots('#ffffff',P.blue),h:album('none',P.cream)
  +title(110,76,880,[[104,...ransom('UKHUWAH')],[72,['yang',3],['buat',0],['rindu',4]]],'center')
  +pic('selfie',170,375,730,2,'',4,P.blue)+tape(430,352,3,P.pink)
